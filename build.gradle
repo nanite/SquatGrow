@@ -61,6 +61,10 @@ subprojects {
             fabric_loader_version: fabric_loader_version,
             fabric_api_version: fabric_api_version,
             version: version,
+            minecraft_version_range_maven: minecraft_version_range_maven,
+            minecraft_version_range_semver: minecraft_version_range_semver,
+            fabric_api_version_range: fabric_api_version_range,
+            neoforge_version_range: neoforge_version_range,
     ]
 
     processResources {

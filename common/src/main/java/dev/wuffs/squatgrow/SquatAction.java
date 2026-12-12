@@ -13,7 +13,6 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.GameType;
@@ -165,12 +164,12 @@ public class SquatAction {
                 double d3 = random.nextGaussian() * 0.2D;
                 double d4 = random.nextGaussian() * 0.2D;
 
-                var randomY = Mth.clamp(random.nextDouble(), 0.1, 0.5);
+                var randomY = Math.clamp(random.nextDouble(), 0.1, 0.5);
 
                 // Randomly place a particle somewhere within the blocks x and z
-                double x = immutablePos.getX() + Mth.clamp(random.nextDouble(), -1D, 1D);
+                double x = immutablePos.getX() + Math.clamp(random.nextDouble(), -1D, 1D);
                 double y = (immutablePos.getY() - .95D) + (d1 + randomY);
-                double z = immutablePos.getZ() + Mth.clamp(random.nextDouble(), -1D, 1D);
+                double z = immutablePos.getZ() + Math.clamp(random.nextDouble(), -1D, 1D);
 
                 BlockState state = level.getBlockState(immutablePos);
                 if (!state.isAir()) {
