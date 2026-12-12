@@ -1,10 +1,15 @@
 # Changelog
 All notable changes to this project will be documented in this file.
 
-## [26.2.0.1]
+## [26.2.0.2]
 
-### Changed
-* Ported to 26.2
+
+### Added
+- API for configuring `Post` actions that are the result of a successful growth action. This allows other mods to add their own growth actions to the mod.
+  - By default, the mod supports 2 post actions, one for XP cost and one for item durability cost
+  - The `PostActions`, although somewhat named poorly, can also have pre-checks that ensure a growth is possible. Say a user does not have enough XP, we can't punish the player for that, so instead we check if the player meets the requirements before attempting growth.
+  - Post actions are still subject to a growth action being successful so random chance based on the config is still used
+- XP config option for requiring XP to grow things
 
 ## [26.1.1.1]
 

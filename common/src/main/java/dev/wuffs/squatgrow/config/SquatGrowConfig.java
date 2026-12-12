@@ -95,6 +95,10 @@ public interface SquatGrowConfig {
             .intValue("durabilityCost", 0)
             .comments("Whether the required item should take durability damage when used to grow a block. If the item is not durable, this will have no effect. Leave as 0 to disable durability damage.");
 
+    IntConfigValue xpCost = requirementsGroup
+            .intValue("xpCost", 0)
+            .comments("If greater than 0, the player will need to have at least this much XP to grow a block, and will lose this much XP when they do. Leave as 0 to disable XP cost.", "This is measured in points, not levels.", "For example, the first level requires 7 points, so anything higher than 7 would require at least 1 level of XP");
+
     FloatConfigValue durabilityChance = requirementsGroup
             .floatValue("durabilityChance", 1f)
             .min(0f)

@@ -3,6 +3,7 @@ package dev.wuffs.squatgrow;
 import dev.wuffs.squatgrow.actions.Action;
 import dev.wuffs.squatgrow.actions.ActionContext;
 import dev.wuffs.squatgrow.actions.Actions;
+import dev.wuffs.squatgrow.actions.post.PostAction;
 import dev.wuffs.squatgrow.config.ComputedConfigValues;
 import dev.wuffs.squatgrow.config.SquatGrowConfig;
 import net.minecraft.core.BlockPos;
@@ -13,8 +14,6 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
-import net.minecraft.world.InteractionHand;
-import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.GameType;
@@ -48,21 +47,25 @@ public class SquatAction {
             itemToDamage = itemThatPasses;
         }
 
-        final ItemStack finalItemToDamage = itemToDamage;
-        grow(level, (ServerPlayer) player, () -> {
-            if (finalItemToDamage == null) {
+        List<PostAction> postActions = Actions.get().getPostActions().stream().filter(e -> !e.isDisabled()).toList();
+        for (PostAction postAction : postActions) {
+            // Give the post actions a chance to veto the growth action if they want to, this allows for things like checking if the player has enough xp to grow the plant
+            if (!postAction.growthAllowed(level, player)) {
                 return;
             }
+        }
 
-            if (SquatGrowConfig.durabilityCost.get() > 0) {
-                var chance = SquatGrowConfig.durabilityChance.get();
-                var random = level.getRandom();
-                if (chance < random.nextDouble()) {
+        final ItemStack finalItemToDamage = itemToDamage;
+        grow(level, (ServerPlayer) player, () -> {
+            var postContext = new PostAction.Context(level, player, finalItemToDamage);
+
+            Actions.get().getPostActions().forEach(e -> {
+                if (e.isDisabled()) {
                     return;
                 }
 
-                finalItemToDamage.hurtAndBreak(SquatGrowConfig.durabilityCost.get(), player, player.getUsedItemHand() == InteractionHand.MAIN_HAND ? EquipmentSlot.MAINHAND : EquipmentSlot.OFFHAND);
-            }
+                e.onGrowth(postContext);
+            });
         });
     }
 
